@@ -17,6 +17,9 @@ def main() -> None:
     assert "\n" not in JOKE and "\r" not in JOKE, "joke must be one line"
     assert all(ord(c) < 128 for c in JOKE), "joke must be ASCII"
     assert 1 <= len(JOKE.encode("utf-8")) <= 275, "joke must fit the gate"
+    words = JOKE.split()
+    assert len(words) >= 8, "the punchline needs its setup"
+    assert JOKE == JOKE.strip(), "no edge whitespace in the entry"
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8", newline="") as f:
